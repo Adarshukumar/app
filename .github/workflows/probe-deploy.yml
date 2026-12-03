@@ -20,7 +20,7 @@ jobs:
           SITE: https://aduspace-two.vercel.app
         run: |
           {
-            echo "deep-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
+            echo "verify-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
             echo "=== A. Supabase REST root with publishable key ==="
             curl -sS -m 30 -w "\nHTTP %{http_code}\n" "$SB/rest/v1/" -H "apikey: $KEY" || echo "A failed"
             echo "=== B. select lf_tracks with key ==="
@@ -34,4 +34,4 @@ jobs:
             echo
             echo "=== deep probe done ==="
           } > /tmp/report.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "deep-probe-$RUN_ID" --body-file /tmp/report.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "verify-probe-$RUN_ID" --body-file /tmp/report.md
