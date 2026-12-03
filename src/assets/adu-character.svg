@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1341 1173" role="img" aria-label="adu character listening to music on his phone">
+  <defs>
+    <linearGradient id="adu-neck-skin" gradientUnits="userSpaceOnUse" x1="670" y1="723" x2="670" y2="942">
+      <stop stop-color="#f7ede4"/><stop offset=".5" stop-color="#f8eee5"/><stop offset="1" stop-color="#f8eee5"/>
+    </linearGradient>
+    <linearGradient id="adu-shirt" gradientUnits="userSpaceOnUse" x1="670" y1="900" x2="670" y2="1173">
+      <stop stop-color="#f9f9fd"/><stop offset=".5" stop-color="#f9fafe"/><stop offset="1" stop-color="#f9fafe"/>
+    </linearGradient>
+    <linearGradient id="adu-jacket" gradientUnits="userSpaceOnUse" x1="670" y1="780" x2="670" y2="1173">
+      <stop stop-color="#8ba58a"/><stop offset=".5" stop-color="#8ba58a"/><stop offset="1" stop-color="#8ca68b"/>
+    </linearGradient>
+    <linearGradient id="adu-phone" gradientUnits="userSpaceOnUse" x1="462" y1="1002" x2="462" y2="1173">
+      <stop stop-color="#333439"/><stop offset=".5" stop-color="#33353a"/><stop offset="1" stop-color="#34363b"/>
+    </linearGradient>
+    <linearGradient id="adu-skin" gradientUnits="userSpaceOnUse" x1="670" y1="322" x2="670" y2="780">
+      <stop stop-color="#f7ede4"/><stop offset=".5" stop-color="#f8eee5"/><stop offset="1" stop-color="#f8eee5"/>
+    </linearGradient>
+    <linearGradient id="adu-eye-blue" gradientUnits="userSpaceOnUse" x1="670" y1="506" x2="670" y2="596">
+      <stop stop-color="#39548e"/><stop offset=".5" stop-color="#4d71b1"/><stop offset="1" stop-color="#89baee"/>
+    </linearGradient>
+    <linearGradient id="adu-hair-blue" gradientUnits="userSpaceOnUse" x1="670" y1="140" x2="670" y2="612">
+      <stop stop-color="#aad0f8"/><stop offset=".5" stop-color="#add2fb"/><stop offset="1" stop-color="#abd1fb"/>
+    </linearGradient>
+    <radialGradient id="adu-screen-glow" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#89baee" stop-opacity=".6"/><stop offset=".65" stop-color="#89baee" stop-opacity=".18"/><stop offset="1" stop-color="#89baee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="adu-halo" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#232329"/><stop offset=".8" stop-color="#1b1b1f"/><stop offset="1" stop-color="#181819" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1341" height="1173" fill="#181819"/>
+  <ellipse cx="670" cy="600" rx="560" ry="600" fill="url(#adu-halo)"/>
+
+  <!-- hood bunched behind the neck -->
+  <g id="adu-hood">
+    <path fill="#687e6a" d="M540 800 C590 768 750 768 800 800 C844 830 848 892 812 926 L528 926 C492 892 496 830 540 800 Z"/>
+    <path fill="none" stroke="#4d5a4c" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" d="M556 822 Q600 798 660 796 M784 822 Q744 800 690 796"/>
+  </g>
+
+  <!-- neck -->
+  <g id="adu-neck">
+    <path fill="url(#adu-neck-skin)" d="M596 700 L596 866 Q596 914 670 914 Q744 914 744 866 L744 700 Z"/>
+    <path fill="#e2ccba" opacity=".9" d="M598 716 L742 716 L742 786 Q670 826 598 786 Z"/>
+  </g>
+
+  <!-- right arm hanging at his side -->
+  <g id="adu-arm-right">
+    <path fill="url(#adu-jacket)" d="M846 866 C936 906 976 1030 986 1173 L884 1173 C878 1060 858 972 812 912 Z"/>
+    <path fill="none" stroke="#050608" stroke-opacity=".28" stroke-width="6" stroke-linecap="round" d="M880 1000 Q906 1058 912 1128"/>
+  </g>
+
+  <!-- torso: green jacket -->
+  <g id="adu-jacket">
+    <path fill="url(#adu-jacket)" d="M342 1173 C348 1040 382 938 472 884 C542 842 600 830 670 830 C740 830 798 842 868 884 C958 938 992 1040 998 1173 Z"/>
+    <path fill="#5b6d5c" opacity=".42" d="M358 1104 C370 1020 396 952 452 910 C420 982 402 1054 398 1173 L342 1173 C344 1148 350 1126 358 1104 Z"/>
+    <path fill="#5b6d5c" opacity=".42" d="M982 1104 C970 1020 944 952 888 910 C920 982 938 1054 942 1173 L998 1173 C996 1148 990 1126 982 1104 Z"/>
+  </g>
+
+  <!-- white tee in the jacket opening -->
+  <g id="adu-shirt">
+    <path fill="url(#adu-shirt)" d="M586 906 Q670 868 754 906 L762 1173 L578 1173 Z"/>
+    <path fill="#e7e9f2" opacity=".7" d="M586 906 Q670 868 754 906 L752 928 Q670 892 588 928 Z"/>
+  </g>
+
+  <!-- jacket front panels framing the tee -->
+  <g id="adu-lapels">
+    <path fill="#687e6a" d="M560 856 C538 960 534 1072 538 1173 L578 1173 C576 1072 580 962 598 872 Z"/>
+    <path fill="#687e6a" d="M780 856 C802 960 806 1072 802 1173 L762 1173 C764 1072 760 962 742 872 Z"/>
+    <path fill="none" stroke="#050608" stroke-opacity=".3" stroke-width="6" stroke-linecap="round" d="M560 856 C538 960 534 1072 538 1173 M780 856 C802 960 806 1072 802 1173"/>
+  </g>
+
+  <!-- hoodie drawstrings -->
+  <g id="adu-drawstrings" fill="none" stroke-linecap="round">
+    <path stroke="#b9c2c8" stroke-width="7" d="M636 902 Q628 952 634 992"/>
+    <path stroke="#b9c2c8" stroke-width="7" d="M706 902 Q714 956 708 1004"/>
+    <circle cx="634" cy="1000" r="8" fill="#aab3ba" stroke="none"/>
+    <circle cx="708" cy="1012" r="8" fill="#aab3ba" stroke="none"/>
+  </g>
+
+  <!-- jacket crease line-art -->
+  <g id="adu-creases" fill="none" stroke="#050608" stroke-opacity=".26" stroke-width="6" stroke-linecap="round">
+    <path d="M472 896 Q520 866 566 856"/>
+    <path d="M868 896 Q820 866 774 856"/>
+    <path d="M430 1046 Q466 1078 460 1130"/>
+  </g>
+
+  <!-- left sleeve angled in to hold the phone -->
+  <g id="adu-arm-left">
+    <path fill="none" stroke="#8ba58a" stroke-width="72" stroke-linecap="round" d="M392 1173 C388 1116 400 1072 436 1044"/>
+    <path fill="none" stroke="#687e6a" stroke-width="14" stroke-linecap="round" d="M414 1064 Q432 1046 452 1040"/>
+    <path fill="none" stroke="#050608" stroke-opacity=".28" stroke-width="6" stroke-linecap="round" d="M392 1120 Q400 1080 424 1056"/>
+  </g>
+
+  <!-- phone with a soft screen glow -->
+  <g id="adu-phone">
+    <ellipse class="adu-phone-glow" cx="470" cy="1092" rx="150" ry="180" fill="url(#adu-screen-glow)"/>
+    <g transform="rotate(-7 466 1118)">
+      <rect x="406" y="1002" width="120" height="234" rx="24" fill="url(#adu-phone)" stroke="#050608" stroke-width="5"/>
+      <rect x="422" y="1020" width="44" height="44" rx="13" fill="#26272c" stroke="#050608" stroke-opacity=".6" stroke-width="3"/>
+      <circle cx="436" cy="1034" r="7" fill="#15161a"/>
+      <circle cx="452" cy="1050" r="7" fill="#15161a"/>
+      <circle cx="466" cy="1030" r="4" fill="#89baee" opacity=".8"/>
+      <rect x="410" y="1006" width="112" height="226" rx="20" fill="none" stroke="#9cc4f4" stroke-opacity=".33" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- hand: fingertips wrapping the phone's left edge, thumb across the front -->
+  <g id="adu-hand">
+    <g fill="#f8eee5" stroke="#e0c8b4" stroke-width="3">
+      <rect x="394" y="1052" width="34" height="48" rx="16" transform="rotate(-8 411 1076)"/>
+      <rect x="392" y="1098" width="34" height="48" rx="16" transform="rotate(-5 409 1122)"/>
+      <rect x="394" y="1144" width="34" height="46" rx="16" transform="rotate(-2 411 1167)"/>
+    </g>
+    <rect x="472" y="1064" width="32" height="60" rx="15" fill="#f8eee5" stroke="#e0c8b4" stroke-width="3" transform="rotate(16 488 1094)"/>
+    <path fill="none" stroke="#e0c8b4" stroke-width="4" stroke-linecap="round" d="M404 1062 Q416 1054 430 1054"/>
+  </g>
+
+  <!-- ears -->
+  <g id="adu-ears">
+    <ellipse cx="484" cy="580" rx="27" ry="42" fill="#f7ede4"/>
+    <ellipse cx="856" cy="580" rx="27" ry="42" fill="#f7ede4"/>
+    <path fill="none" stroke="#e0c8b4" stroke-width="7" stroke-linecap="round" d="M478 562 Q494 580 482 598 M862 562 Q846 580 858 598"/>
+  </g>
+
+  <!-- face -->
+  <g id="adu-face">
+    <path fill="url(#adu-skin)" d="M670 322 C792 322 856 418 854 540 C853 618 834 700 784 748 C750 780 590 780 556 748 C506 700 487 618 486 540 C484 418 548 322 670 322 Z"/>
+    <ellipse cx="562" cy="648" rx="30" ry="15" fill="#f2c3ab" opacity=".5"/>
+    <ellipse cx="778" cy="648" rx="30" ry="15" fill="#f2c3ab" opacity=".5"/>
+    <path fill="none" stroke="#e0c3ae" stroke-width="9" stroke-linecap="round" d="M666 596 Q678 622 664 640 Q657 649 646 646"/>
+    <path fill="none" stroke="#9c5f4e" stroke-width="11" stroke-linecap="round" d="M616 680 Q670 714 724 680"/>
+  </g>
+
+  <!-- eyes: blinks as one group -->
+  <g class="adu-eyes" id="adu-eyes">
+    <ellipse cx="582" cy="548" rx="46" ry="52" fill="#fbf7f2"/>
+    <ellipse cx="758" cy="548" rx="46" ry="52" fill="#fbf7f2"/>
+    <circle cx="582" cy="554" r="34" fill="url(#adu-eye-blue)"/>
+    <circle cx="758" cy="554" r="34" fill="url(#adu-eye-blue)"/>
+    <circle cx="582" cy="558" r="15" fill="#1d2b49"/>
+    <circle cx="758" cy="558" r="15" fill="#1d2b49"/>
+    <circle cx="570" cy="540" r="10" fill="#ffffff"/>
+    <circle cx="746" cy="540" r="10" fill="#ffffff"/>
+    <circle cx="596" cy="572" r="5" fill="#ffffff" opacity=".85"/>
+    <circle cx="772" cy="572" r="5" fill="#ffffff" opacity=".85"/>
+    <path fill="none" stroke="#050608" stroke-width="9" stroke-linecap="round" d="M538 518 Q582 492 626 518 M714 518 Q758 492 802 518"/>
+  </g>
+
+  <!-- eyebrows -->
+  <g id="adu-brows" fill="none" stroke="#050608" stroke-opacity=".88" stroke-width="13" stroke-linecap="round">
+    <path d="M528 470 Q582 448 636 466"/>
+    <path d="M704 466 Q758 448 812 470"/>
+  </g>
+
+  <!-- hair: sways gently -->
+  <g class="adu-hair" id="adu-hair">
+    <path fill="url(#adu-hair-blue)" d="M470 612 C448 528 438 430 454 344 C470 252 534 178 622 152 C660 140 700 139 740 151 C832 178 892 252 902 348 C910 432 898 530 876 610 C866 560 860 500 856 452 L828 402 L800 444 L768 388 L736 434 L704 384 L672 430 L640 382 L608 432 L576 386 L546 434 L518 396 L496 440 C490 496 484 556 470 612 Z"/>
+    <path fill="#8fc0f2" opacity=".5" d="M496 440 L518 396 L546 434 L576 386 L608 432 L640 382 L672 430 L704 384 L736 434 L768 388 L800 444 L828 402 L856 452 C858 468 859 484 860 500 L838 452 L812 486 L782 440 L748 480 L712 436 L676 476 L640 434 L604 478 L570 438 L540 480 L512 444 L490 486 C492 470 494 455 496 440 Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#d3e7fd" stroke-width="10" opacity=".85" d="M508 262 Q556 196 640 172"/>
+      <path stroke="#d3e7fd" stroke-width="8" opacity=".6" d="M686 162 Q756 174 806 218"/>
+      <path stroke="#7fb2ea" stroke-width="6" opacity=".5" d="M470 386 Q484 306 534 246"/>
+      <path stroke="#7fb2ea" stroke-width="6" opacity=".5" d="M884 386 Q872 302 820 242"/>
+      <path stroke="#050608" stroke-opacity=".2" stroke-width="5" d="M560 320 Q600 292 650 284 M700 284 Q752 292 792 322"/>
+    </g>
+    <path fill="none" stroke="#aad0f8" stroke-width="9" stroke-linecap="round" d="M636 150 Q642 124 664 114 M724 156 Q744 134 768 130"/>
+  </g>
+
+  <!-- floating notes rising past the phone -->
+  <g id="adu-notes" fill="#aad0f8">
+    <g transform="translate(330 986)"><g class="adu-note adu-note-1">
+      <circle cx="0" cy="0" r="13"/><rect x="9" y="-56" width="8" height="56" rx="4"/>
+      <path d="M17 -56 Q40 -50 44 -28 Q38 -42 17 -42 Z"/>
+    </g></g>
+    <g transform="translate(272 892)"><g class="adu-note adu-note-2">
+      <circle cx="0" cy="0" r="11"/><rect x="8" y="-48" width="7" height="48" rx="3.5"/>
+      <path d="M15 -48 Q34 -43 38 -24 Q32 -36 15 -36 Z"/>
+    </g></g>
+    <g transform="translate(340 806)"><g class="adu-note adu-note-3">
+      <circle cx="0" cy="0" r="12"/><rect x="8" y="-52" width="8" height="52" rx="4"/>
+      <path d="M16 -52 Q38 -46 42 -26 Q36 -39 16 -39 Z"/>
+    </g></g>
+  </g>
+
+  <!-- sparkles -->
+  <g id="adu-sparkles" fill="#d3e7fd">
+    <g transform="translate(318 296)"><path class="adu-sparkle adu-sparkle-1" d="M0 -16 L4.5 -4.5 L16 0 L4.5 4.5 L0 16 L-4.5 4.5 L-16 0 L-4.5 -4.5 Z"/></g>
+    <g transform="translate(1026 262)"><path class="adu-sparkle adu-sparkle-2" d="M0 -13 L3.5 -3.5 L13 0 L3.5 3.5 L0 13 L-3.5 3.5 L-13 0 L-3.5 -3.5 Z"/></g>
+    <g transform="translate(1006 692)"><path class="adu-sparkle adu-sparkle-3" d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z"/></g>
+    <g transform="translate(296 736)"><path class="adu-sparkle adu-sparkle-4" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z"/></g>
+  </g>
+</svg>

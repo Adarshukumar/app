@@ -1,7 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { readFileSync } from 'node:fs'
 
 // https://vite.dev/config/
 export default defineConfig(async ({ mode }) => {
@@ -21,15 +20,7 @@ export default defineConfig(async ({ mode }) => {
   return {
     plugins,
     esbuild: { legalComments: 'inline' as const },
-    build: {
-      rollupOptions: {
-        output: {
-          banner: (chunk: { name: string }) => chunk.name === 'flock-core'
-            ? `/*!\n${readFileSync('public/licenses/agent-flock-effect.txt', 'utf8')}\n*/`
-            : '',
-        },
-      },
-    },
+    server: { host: '0.0.0.0', port: 5173, allowedHosts: true as const },
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,
   };

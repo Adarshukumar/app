@@ -1,8 +1,69 @@
-.adu-opening-backdrop{position:fixed;inset:0;z-index:210;background:#0b0b0d;pointer-events:none}.adu-opening{position:fixed;inset:0;z-index:230;pointer-events:none;overflow:hidden;color:#efe7f5;font-family:'DM Sans',sans-serif}.adu-opening-top{position:absolute;top:26px;left:32px;right:32px;display:flex;justify-content:flex-end;z-index:3}.adu-opening-top>button{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 2px;color:#b5a0c5;font-size:10px;border-radius:4px}.adu-opening-top>button:hover{color:#efddff}.adu-opening-top>button:focus-visible{outline:1px solid #b99ed6;outline-offset:5px}.adu-logo-origin{position:fixed;left:0;top:0;width:max-content;transform-origin:0 0;visibility:hidden;will-change:transform}.adu-logo-origin>.adu-logo{font-size:128px;line-height:1.15;padding:0;color:#f5eafb;text-shadow:0 0 50px #c9a7e217}.adu-opening-caption{position:absolute;bottom:29px;left:50%;transform:translateX(-50%);white-space:nowrap}.adu-opening-caption>p{font-size:10px;letter-spacing:.4px;color:#a38ab5}.s-motion-replay{color:#8f819d}.s-motion-replay:hover{color:#cfb4ea;background:#c1a4ed0a}
-html[data-adu-intro] .studio{visibility:hidden!important}html[data-adu-intro] .studio .s-playback-notice{visibility:hidden!important}html:not([data-adu-intro]) .adu-opening,html:not([data-adu-intro]) .adu-opening-backdrop{display:none!important}
-/* Flock draws and types natively. No simulated SVG frames or forced early reveals. */
-.agent-swarm-canvas{z-index:60!important;opacity:.96;pointer-events:none!important}html[data-adu-intro] body>.agent-swarm-canvas{z-index:240!important}html:not([data-adu-intro]) body:has(.s-experience,.s-modal-backdrop,.s-queue)>.agent-swarm-canvas{visibility:hidden}.studio .s-track,.studio .s-playlist-card{animation:adu-data-fill .28s ease both}
+/* adu opening — the character sequence. No hover or pointer-driven effects anywhere. */
+.adu-opening-backdrop{position:fixed;inset:0;z-index:210;background:#101013;pointer-events:none;animation:adu-backdrop-in .5s ease both}
+.adu-stage-exit .adu-opening-backdrop{animation:adu-backdrop-out .62s ease both}
+.adu-opening{position:fixed;inset:0;z-index:230;pointer-events:none;overflow:hidden;color:#eef3fa;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center}
+.adu-opening-top{position:absolute;top:26px;left:32px;right:32px;display:flex;justify-content:flex-end;z-index:3}
+.adu-opening-top>button{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 2px;color:#9fb0c4;font-size:10px;letter-spacing:.06em;border-radius:4px;cursor:pointer}
+.adu-opening-top>button:focus-visible{outline:1px solid #89baee;outline-offset:5px}
+.adu-opening-scene{display:flex;flex-direction:column;align-items:center;animation:adu-scene-in .9s cubic-bezier(.19,.9,.26,1) both}
+.adu-stage-exit .adu-opening-scene{animation:adu-scene-out .68s cubic-bezier(.5,0,.75,0) both}
+.adu-opening-character{width:min(72vw,460px);animation:adu-float 5.4s ease-in-out 1s infinite}
+.adu-opening-character>svg{width:100%;height:auto;display:block}
+.adu-opening-wordmark{text-align:center;margin-top:-26px;pointer-events:none}
+.adu-opening-wordmark>.adu-logo{font-size:76px;line-height:1.05;color:#f4f8fd;text-shadow:0 0 44px #89baee30;opacity:0;animation:adu-word-in .8s ease .8s both}
+.adu-opening-wordmark>p{margin-top:0;font-size:10px;letter-spacing:.34em;text-transform:lowercase;color:#8fa3ba;opacity:0;animation:adu-word-in .8s ease 1.15s both}
+.s-motion-replay{color:#8f819d}
+
+/* the character breathes on its own: hair sways, eyes blink, the phone glows */
+.adu-hair{transform-box:fill-box;transform-origin:50% 7%;animation:adu-sway 6.4s ease-in-out infinite}
+.adu-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:adu-blink 4.8s ease-in-out infinite}
+.adu-phone-glow{animation:adu-glow 3.4s ease-in-out infinite}
+.adu-note{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:adu-note-rise 3.8s ease-in infinite}
+.adu-note-2{animation-delay:1.25s}
+.adu-note-3{animation-delay:2.5s}
+.adu-sparkle{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:adu-twinkle 3s ease-in-out infinite}
+.adu-sparkle-2{animation-delay:.8s}
+.adu-sparkle-3{animation-delay:1.6s}
+.adu-sparkle-4{animation-delay:2.3s}
+
+@keyframes adu-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes adu-backdrop-out{from{opacity:1}to{opacity:0}}
+@keyframes adu-scene-in{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes adu-scene-out{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:scale(1.08);filter:blur(7px)}}
+@keyframes adu-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes adu-sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+@keyframes adu-blink{0%,91.5%,95.5%,100%{transform:scaleY(1)}93%,94%{transform:scaleY(.07)}}
+@keyframes adu-glow{0%,100%{opacity:.4}50%{opacity:.85}}
+@keyframes adu-word-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes adu-note-rise{0%{opacity:0;transform:translateY(16px) rotate(-6deg) scale(.7)}18%{opacity:.95}70%{opacity:.7}100%{opacity:0;transform:translateY(-150px) rotate(9deg) scale(1.05)}}
+@keyframes adu-twinkle{0%,100%{opacity:0;transform:scale(.5) rotate(0deg)}50%{opacity:.9;transform:scale(1) rotate(20deg)}}
+
+html[data-adu-intro] .studio{visibility:hidden!important}
+html[data-adu-intro] .studio .s-playback-notice{visibility:hidden!important}
+html:not([data-adu-intro]) .adu-opening,html:not([data-adu-intro]) .adu-opening-backdrop{display:none!important}
+.studio .s-track,.studio .s-playlist-card{animation:adu-data-fill .28s ease both}
 @keyframes adu-data-fill{from{opacity:0}to{opacity:1}}
-@media(max-width:700px){.adu-opening-top{top:20px;left:23px;right:23px}.adu-opening-top>button{font-size:9px;gap:7px}.adu-opening-caption{bottom:23px}.adu-opening-caption>p{font-size:9px}.s-header-actions .s-motion-replay{width:29px;height:29px}.s-header-actions .s-motion-replay>svg{width:16px}}
-@media(max-width:480px){.adu-opening-top{left:21px;right:21px;top:16px}.adu-opening-top>button{font-size:8px}.adu-opening-caption{bottom:20px}.adu-opening-caption>p{font-size:8px}.adu-logo-origin>.adu-logo{font-size:114px}}
-@media(prefers-reduced-motion:reduce){.adu-opening,.adu-opening-backdrop,.agent-swarm-canvas,.s-motion-replay{display:none!important}.studio{visibility:visible!important}.studio [data-swarm-state]{opacity:1!important;animation:none!important}.studio .s-track,.studio .s-playlist-card{animation:none!important}}
+
+@media(max-width:700px){
+ .adu-opening-top{top:20px;left:23px;right:23px}
+ .adu-opening-top>button{font-size:9px;gap:7px}
+ .adu-opening-character{width:min(80vw,380px)}
+ .adu-opening-wordmark>.adu-logo{font-size:62px}
+ .s-header-actions .s-motion-replay{width:29px;height:29px}
+ .s-header-actions .s-motion-replay>svg{width:16px}
+}
+@media(max-width:480px){
+ .adu-opening-top{left:21px;right:21px;top:16px}
+ .adu-opening-top>button{font-size:8px}
+ .adu-opening-character{width:min(86vw,330px)}
+ .adu-opening-wordmark>.adu-logo{font-size:54px}
+ .adu-opening-wordmark>p{font-size:8px;letter-spacing:.28em}
+}
+@media(prefers-reduced-motion:reduce){
+ .adu-opening,.adu-opening-backdrop,.s-motion-replay{display:none!important}
+ .studio{visibility:visible!important}
+ .studio .s-track,.studio .s-playlist-card{animation:none!important}
+}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/allura-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/allura-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0320,U+0323,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/allura-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0320,U+0323,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

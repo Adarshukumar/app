@@ -3,7 +3,7 @@
 @font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/allura-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .adu-logo{font-family:'Allura',cursive!important;font-size:44px;font-style:normal;font-weight:400!important;line-height:1.15;letter-spacing:0!important;display:inline-block;white-space:nowrap;color:#f1eaf7;text-rendering:optimizeLegibility;font-synthesis:none}
 .studio .s-logo.adu-brand{background:none;border:0;box-shadow:none;width:68px;height:52px;border-radius:14px;margin:15px 0 24px;display:flex;align-items:center;justify-content:center;color:#f1eaf7;flex-shrink:0}
-.studio .s-logo.adu-brand:hover{background:#c1a4ed07;transform:none}.studio .s-logo.adu-brand:hover .adu-logo{color:#d2b6ea}
+
 .adu-brand-mobile{display:none}.s-footer-brand>.adu-footer-wordmark{font-family:'Allura',cursive!important;font-size:29px;line-height:1.1;font-weight:400;letter-spacing:0;color:#c8b5d5;display:inline-block!important;margin-left:0}
 @media(max-width:950px){.studio .s-logo.adu-brand{width:60px;height:50px}.s-logo.adu-brand>.adu-logo{font-size:40px}}
 @media(max-width:700px){.studio .s-logo.adu-brand{height:46px;margin:10px 0 22px}.s-logo.adu-brand>.adu-logo{font-size:38px}}
