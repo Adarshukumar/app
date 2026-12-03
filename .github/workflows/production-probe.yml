@@ -8,57 +8,69 @@ on:
 
 permissions:
   issues: write
+  checks: write
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - name: Probe aduhertz production
+        shell: bash
         run: |
+          set +e
           BASE="https://aduhertz.vercel.app"
-          {
-            echo "# production-probe ${GITHUB_RUN_ID} at $(date -u +%FT%TZ)"
-            echo
-            echo "## root"
-            ROOT=$(curl -sS -o /tmp/root.html -w '%{http_code}' "$BASE/")
-            echo "status: $ROOT"
-            grep -o '<title>[^<]*</title>' /tmp/root.html | head -1
-            JS=$(grep -o '/assets/index-[^"]*\.js' /tmp/root.html | head -1)
-            CSS=$(grep -o '/assets/index-[^"]*\.css' /tmp/root.html | head -1)
-            echo "js: $JS"
-            echo "css: $CSS"
-            echo
-            echo "## opening markers in JS bundle"
-            curl -sS "$BASE$JS" -o /tmp/bundle.js
-            for marker in adu-opening-character adu-character listening; do
-              if grep -q "$marker" /tmp/bundle.js; then echo "$marker: FOUND"; else echo "$marker: MISSING"; fi
-            done
-            if grep -q 'adu-opening-v6' /tmp/bundle.js; then echo "session-key-v6: FOUND"; else echo "session-key-v6: MISSING"; fi
-            echo
-            echo "## hover audit in CSS bundle"
-            curl -sS "$BASE$CSS" -o /tmp/bundle.css
-            HOVERS=$(grep -o ':hover' /tmp/bundle.css | wc -l)
-            ACTIVES=$(grep -o ':active' /tmp/bundle.css | wc -l)
-            echo ":hover count: $HOVERS"
-            echo ":active count: $ACTIVES"
-            if grep -q 'adu-hair\|adu-blink\|adu-note-rise' /tmp/bundle.css; then echo "opening-animations: FOUND"; else echo "opening-animations: MISSING"; fi
-            echo
-            echo "## api/diagnostics"
-            curl -sS -w '\nstatus: %{http_code}\n' "$BASE/api/diagnostics"
-            echo
-            echo "## api/catalog (cached, all)"
-            curl -sS -o /tmp/catalog.json -w 'status: %{http_code}\n' "$BASE/api/catalog?language=English&cached=1&all=1"
-            head -c 220 /tmp/catalog.json; echo
-            echo
-            echo "## api/feed"
-            curl -sS -o /tmp/feed.json -w 'status: %{http_code}\n' "$BASE/api/feed?language=English"
-            head -c 220 /tmp/feed.json; echo
-            echo
-            echo "## api/library (fresh listener)"
-            LID=$(cat /proc/sys/kernel/random/uuid)
-            curl -sS -w '\nstatus: %{http_code}\n' -H "X-Listener-Id: $LID" "$BASE/api/library"
-            echo
-            echo "## fonts"
-            curl -sS -o /dev/null -w 'allura: %{http_code}\n' "$BASE/fonts/allura-latin.woff2"
-          } > /tmp/report.md 2>&1
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "probe-${{ github.run_id }}" --body-file /tmp/report.md
+          REPORT=/tmp/report.md
+          : > "$REPORT"
+          say(){ printf '%s\n' "$*" >> "$REPORT"; }
+          check(){ local label="$1"; shift; "$@" >> "$REPORT" 2>&1; say "   [rc=$?]"; }
+          say "# production-probe ${GITHUB_RUN_ID} at $(date -u +%FT%TZ)"
+          say ""
+          say "## root"
+          ROOT=$(curl -sS -o /tmp/root.html -w '%{http_code}' "$BASE/")
+          say "status: $ROOT [curl rc=$?]"
+          grep -o '<title>[^<]*</title>' /tmp/root.html | head -1 >> "$REPORT"
+          JS=$(grep -o '/assets/index-[^"]*\.js' /tmp/root.html | head -1)
+          CSS=$(grep -o '/assets/index-[^"]*\.css' /tmp/root.html | head -1)
+          say "js: $JS"
+          say "css: $CSS"
+          say ""
+          say "## opening markers in JS bundle"
+          curl -sS "$BASE$JS" -o /tmp/bundle.js; say "   [curl rc=$?]"
+          for marker in adu-opening-character adu-hair adu-opening-v6; do
+            if grep -q "$marker" /tmp/bundle.js; then say "$marker: FOUND"; else say "$marker: MISSING"; fi
+          done
+          say ""
+          say "## hover audit in CSS bundle"
+          curl -sS "$BASE$CSS" -o /tmp/bundle.css; say "   [curl rc=$?]"
+          say ":hover count: $(grep -o ':hover' /tmp/bundle.css | wc -l)"
+          say ":active count: $(grep -o ':active' /tmp/bundle.css | wc -l)"
+          if grep -q 'adu-hair\|adu-blink\|adu-note-rise' /tmp/bundle.css; then say "opening-animations: FOUND"; else say "opening-animations: MISSING"; fi
+          say ""
+          say "## api/diagnostics"
+          check curl -sS -w '\nstatus: %{http_code}\n' "$BASE/api/diagnostics"
+          say ""
+          say "## api/catalog (cached, all)"
+          check curl -sS -o /tmp/catalog.json -w 'status: %{http_code}\n' "$BASE/api/catalog?language=English&cached=1&all=1"
+          head -c 200 /tmp/catalog.json >> "$REPORT" 2>/dev/null; say ""
+          say ""
+          say "## api/feed"
+          check curl -sS -o /tmp/feed.json -w 'status: %{http_code}\n' "$BASE/api/feed?language=English"
+          head -c 200 /tmp/feed.json >> "$REPORT" 2>/dev/null; say ""
+          say ""
+          say "## api/library (fresh listener)"
+          LID=$(cat /proc/sys/kernel/random/uuid)
+          check curl -sS -w '\nstatus: %{http_code}\n' -H "X-Listener-Id: $LID" "$BASE/api/library"
+          say ""
+          say "## fonts"
+          check curl -sS -o /dev/null -w 'allura: %{http_code}\n' "$BASE/fonts/allura-latin.woff2"
+          SUMMARY=$(head -c 4000 "$REPORT" | tr '\n' '~' | tr '|' '/')
+          echo "::warning title=probe-report::$SUMMARY"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "probe-${GITHUB_RUN_ID}" --body-file "$REPORT"
+          IRC=$?
+          say "[gh issue create rc=$IRC]"
+          if [ $IRC -ne 0 ]; then
+            echo "::error title=probe-issue-failed::$IRC"
+            tail -c 3000 "$REPORT" | tr '\n' '~' | tr '|' '/' > /tmp/annot
+            echo "::error title=probe-report-tail::$(cat /tmp/annot)"
+          fi
+          exit 0
