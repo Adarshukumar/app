@@ -11,30 +11,27 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe production site and API, report via issue
+      - name: Probe Supabase REST + Vercel API
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.run_id }}
+          SB: https://khowhljcgujtfxmqaokx.supabase.co
+          KEY: sb_publishable_YUdC1A76ecJYkXIP-kvmvg_ziWd9u3w
+          SITE: https://aduspace-two.vercel.app
         run: |
-          BASE="https://aduspace-two.vercel.app"
           {
-            echo "deploy-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
-            echo "=== 1. root page ==="
-            curl -sS -m 30 -o /tmp/root.html -w "HTTP %{http_code}\n" "$BASE/" || echo "root request failed"
-            grep -o "<title>[^<]*</title>" /tmp/root.html | head -1 || true
-            echo "=== 2. diagnostics (DB connectivity) ==="
-            curl -sS -m 30 "$BASE/api/diagnostics" || echo "diagnostics request failed"
+            echo "deep-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
+            echo "=== A. Supabase REST root with publishable key ==="
+            curl -sS -m 30 -w "\nHTTP %{http_code}\n" "$SB/rest/v1/" -H "apikey: $KEY" || echo "A failed"
+            echo "=== B. select lf_tracks with key ==="
+            curl -sS -m 30 -w "\nHTTP %{http_code}\n" "$SB/rest/v1/lf_tracks?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" || echo "B failed"
+            echo "=== C. insert probe row with key (RLS write test) ==="
+            curl -sS -m 30 -w "\nHTTP %{http_code}\n" -X POST "$SB/rest/v1/lf_feed_cache" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -H "Prefer: return=minimal" -d '{"language":"__probe__","payload":{},"fetched_at":"2026-01-01T00:00:00Z"}' || echo "C failed"
+            echo "=== D. cleanup probe row ==="
+            curl -sS -m 30 -w "\nHTTP %{http_code}\n" -X DELETE "$SB/rest/v1/lf_feed_cache?language=eq.__probe__" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Prefer: return=minimal" || echo "D failed"
+            echo "=== E. Vercel diagnostics again ==="
+            curl -sS -m 30 "$SITE/api/diagnostics" || echo "E failed"
             echo
-            echo "=== 3. catalog (cached, DB-only) ==="
-            curl -sS -m 30 "$BASE/api/catalog?language=English&cached=1&all=1" | head -c 300 || echo "catalog request failed"
-            echo
-            echo "=== 4. brand font asset ==="
-            curl -sS -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$BASE/fonts/allura-latin.woff2" || echo "font request failed"
-            echo "=== 5. moved helper must NOT be a route (expect 404) ==="
-            curl -sS -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$BASE/api/db-client" || echo "helper request failed"
-            echo "=== 6. live discovery feed (informational) ==="
-            curl -sS -m 90 "$BASE/api/feed?language=English" | head -c 400 || echo "feed request failed or timed out"
-            echo
-            echo "=== probe done ==="
+            echo "=== deep probe done ==="
           } > /tmp/report.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "deploy-probe-$RUN_ID" --body-file /tmp/report.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "deep-probe-$RUN_ID" --body-file /tmp/report.md
