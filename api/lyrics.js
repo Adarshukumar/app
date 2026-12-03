@@ -1,4 +1,4 @@
-import supabase from './db-client.js';
+import supabase from './_lib/db-client.js';
 import {cors} from './_lib/identity.js';
 import {loadTrack,cachedMedia,cacheMedia,cleanTitle,cleanArtist,similarity,jsonFetch} from './_lib/media.js';
 export default async function handler(req,res){

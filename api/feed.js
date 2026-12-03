@@ -1,4 +1,4 @@
-import supabase from './db-client.js';
+import supabase from './_lib/db-client.js';
 import {cors} from './_lib/identity.js';
 import {browseClient,musicSearch,songFromItem} from './_lib/innertube.js';
 import {saveDiscovered} from './_lib/catalog-store.js';
