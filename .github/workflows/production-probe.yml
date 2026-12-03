@@ -1,0 +1,64 @@
+name: production-probe
+
+on:
+  push:
+    paths:
+      - .github/workflows/production-probe.yml
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe aduhertz production
+        run: |
+          BASE="https://aduhertz.vercel.app"
+          {
+            echo "# production-probe ${GITHUB_RUN_ID} at $(date -u +%FT%TZ)"
+            echo
+            echo "## root"
+            ROOT=$(curl -sS -o /tmp/root.html -w '%{http_code}' "$BASE/")
+            echo "status: $ROOT"
+            grep -o '<title>[^<]*</title>' /tmp/root.html | head -1
+            JS=$(grep -o '/assets/index-[^"]*\.js' /tmp/root.html | head -1)
+            CSS=$(grep -o '/assets/index-[^"]*\.css' /tmp/root.html | head -1)
+            echo "js: $JS"
+            echo "css: $CSS"
+            echo
+            echo "## opening markers in JS bundle"
+            curl -sS "$BASE$JS" -o /tmp/bundle.js
+            for marker in adu-opening-character adu-character listening; do
+              if grep -q "$marker" /tmp/bundle.js; then echo "$marker: FOUND"; else echo "$marker: MISSING"; fi
+            done
+            if grep -q 'adu-opening-v6' /tmp/bundle.js; then echo "session-key-v6: FOUND"; else echo "session-key-v6: MISSING"; fi
+            echo
+            echo "## hover audit in CSS bundle"
+            curl -sS "$BASE$CSS" -o /tmp/bundle.css
+            HOVERS=$(grep -o ':hover' /tmp/bundle.css | wc -l)
+            ACTIVES=$(grep -o ':active' /tmp/bundle.css | wc -l)
+            echo ":hover count: $HOVERS"
+            echo ":active count: $ACTIVES"
+            if grep -q 'adu-hair\|adu-blink\|adu-note-rise' /tmp/bundle.css; then echo "opening-animations: FOUND"; else echo "opening-animations: MISSING"; fi
+            echo
+            echo "## api/diagnostics"
+            curl -sS -w '\nstatus: %{http_code}\n' "$BASE/api/diagnostics"
+            echo
+            echo "## api/catalog (cached, all)"
+            curl -sS -o /tmp/catalog.json -w 'status: %{http_code}\n' "$BASE/api/catalog?language=English&cached=1&all=1"
+            head -c 220 /tmp/catalog.json; echo
+            echo
+            echo "## api/feed"
+            curl -sS -o /tmp/feed.json -w 'status: %{http_code}\n' "$BASE/api/feed?language=English"
+            head -c 220 /tmp/feed.json; echo
+            echo
+            echo "## api/library (fresh listener)"
+            LID=$(cat /proc/sys/kernel/random/uuid)
+            curl -sS -w '\nstatus: %{http_code}\n' -H "X-Listener-Id: $LID" "$BASE/api/library"
+            echo
+            echo "## fonts"
+            curl -sS -o /dev/null -w 'allura: %{http_code}\n' "$BASE/fonts/allura-latin.woff2"
+          } > /tmp/report.md 2>&1
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "probe-${{ github.run_id }}" --body-file /tmp/report.md
