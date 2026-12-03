@@ -11,36 +11,24 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Final verification of aduhertz.vercel.app
+      - name: Playback stream diagnostics
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.run_id }}
           SITE: https://aduhertz.vercel.app
         run: |
-          UUID=$(cat /proc/sys/kernel/random/uuid)
           {
-            echo "final-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
-            echo "=== 1. root page ==="
-            curl -sS -m 30 -o /tmp/root.html -w "HTTP %{http_code}\n" "$SITE/" || echo "root failed"
-            grep -o "<title>[^<]*</title>" /tmp/root.html | head -1 || true
-            echo "=== 2. diagnostics ==="
-            curl -sS -m 30 "$SITE/api/diagnostics" || echo "diagnostics failed"
+            echo "stream-probe report for run $RUN_ID at $(date -u +%FT%TZ)"
+            echo "=== 1. stream error body for track 1 ==="
+            curl -sS -m 90 -r 0-4000 "$SITE/api/stream?id=1&video=8lGpmDxT98o" | head -c 300 || echo "failed"
             echo
-            echo "=== 3. catalog cached ==="
-            curl -sS -m 30 "$SITE/api/catalog?language=English&cached=1&all=1" | head -c 250 || echo "catalog failed"
+            echo "=== 2. app extraction probe on track 1 ==="
+            curl -sS -m 120 "$SITE/api/diagnostics?probe=1&id=1" | head -c 500 || echo "failed"
             echo
-            echo "=== 4. feed ==="
-            curl -sS -m 60 "$SITE/api/feed?language=English" | head -c 250 || echo "feed failed"
-            echo
-            echo "=== 5. library with listener id ==="
-            curl -sS -m 30 -H "X-Listener-Id: $UUID" "$SITE/api/library" || echo "library failed"
-            echo
-            echo "=== 6. font asset ==="
-            curl -sS -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$SITE/fonts/allura-latin.woff2" || echo "font failed"
-            echo "=== 7. helper route hidden (expect 404) ==="
-            curl -sS -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$SITE/api/db-client" || true
-            echo "=== 8. playback stream: byte-range fetch of track 1 ==="
-            curl -sS -m 90 -r 0-4000 -o /tmp/audio.bin -w "HTTP %{http_code}, %{size_download} bytes, type %{content_type}\n" "$SITE/api/stream?id=1&video=8lGpmDxT98o" || echo "stream failed"
-            echo "=== final probe done ==="
+            echo "=== 3. stream track 31 (Olivia Dean - Man I Need) ==="
+            curl -sS -m 90 -r 0-4000 -o /dev/null -w "HTTP %{http_code}, %{size_download} bytes, %{content_type}\n" "$SITE/api/stream?id=31&video=oIv_Y2RPQ_A" || echo "failed"
+            echo "=== 4. stream track 32 (LISA - SaWaDiKa) ==="
+            curl -sS -m 90 -r 0-4000 -o /dev/null -w "HTTP %{http_code}, %{size_download} bytes, %{content_type}\n" "$SITE/api/stream?id=32&video=FyS5dAywkEo" || echo "failed"
+            echo "=== stream probe done ==="
           } > /tmp/report.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "final-probe-$RUN_ID" --body-file /tmp/report.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "stream-probe-$RUN_ID" --body-file /tmp/report.md
