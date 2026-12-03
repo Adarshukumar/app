@@ -1,0 +1,26 @@
+name: probe-deploy
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe production site and API
+        run: |
+          BASE="https://aduspace-two.vercel.app"
+          echo "== 1. root page =="
+          curl -sS -m 30 -o /tmp/root.html -w "HTTP %{http_code}\n" "$BASE/"
+          grep -o "<title>[^<]*</title>" /tmp/root.html | head -1
+          echo "== 2. diagnostics (DB connectivity) =="
+          curl -sS -m 30 "$BASE/api/diagnostics"
+          echo
+          echo "== 3. catalog (cached, DB-only) =="
+          curl -sS -m 30 "$BASE/api/catalog?language=English&cached=1&all=1" | head -c 300
+          echo
+          echo "== 4. brand font asset =="
+          curl -sS -m 30 -o /dev/null -w "font HTTP %{http_code}\n" "$BASE/fonts/allura-latin.woff2"
+          echo "== 5. moved helper must NOT be a route (expect 404) =="
+          curl -sS -m 30 -o /dev/null -w "db-client HTTP %{http_code}\n" "$BASE/api/db-client"
+          echo "== 6. live discovery feed (informational, may be rate-limited) =="
+          curl -sS -m 90 "$BASE/api/feed?language=English" | head -c 500 || echo "feed request failed/timed out"
+          echo
+          echo "== probe done =="
