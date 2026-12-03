@@ -1,5 +1,10 @@
 name: probe-deploy
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/f69cd4c6-app]
+    paths:
+      - .github/workflows/probe-deploy.yml
 jobs:
   probe:
     runs-on: ubuntu-latest
